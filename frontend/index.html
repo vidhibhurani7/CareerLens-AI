@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CareerLens AI | Career Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+<div id="toast" class="toast"></div>
+<section id="auth-screen" class="auth-layout">
+  <div class="auth-visual">
+    <div class="brand light"><span class="brand-mark">✦</span> CareerLens <b>AI</b></div>
+    <div class="auth-message">
+      <span class="eyebrow">YOUR CAREER. YOUR DIRECTION.</span>
+      <h1>Turn your potential<br>into a <em>clear path.</em></h1>
+      <p>Understand your strengths, discover career possibilities, and take your next step with confidence.</p>
+      <div class="visual-stats"><div><strong>01</strong><span>Know your skills</span></div><div><strong>02</strong><span>Find your direction</span></div><div><strong>03</strong><span>Keep growing</span></div></div>
+    </div>
+    <div class="auth-orbit orbit-one"></div><div class="auth-orbit orbit-two"></div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-box">
+      <div class="brand dark"><span class="brand-mark">✦</span> CareerLens <b>AI</b></div>
+      <div class="auth-heading"><span class="eyebrow">WELCOME</span><h2 id="auth-title">Sign in to your space</h2><p id="auth-subtitle">Continue building a career that fits you.</p></div>
+      <form id="login-form" class="form-stack">
+        <label>Email address<input id="login-email" type="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="login-password" type="password" placeholder="Enter your password" required></label>
+        <button class="btn primary full">Sign in <span>→</span></button>
+      </form>
+      <form id="register-form" class="form-stack hidden">
+        <label>Full name<input id="register-name" placeholder="Your name" required></label>
+        <label>Email address<input id="register-email" type="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="register-password" type="password" minlength="8" placeholder="At least 8 characters" required></label>
+        <button class="btn primary full">Create account <span>→</span></button>
+      </form>
+      <p class="auth-switch"><span id="switch-copy">New to CareerLens?</span> <button id="switch-auth" class="text-button">Create an account</button></p>
+      <p class="tiny-note">Your account data is stored locally in this project's SQLite database.</p>
+    </div>
+  </div>
+</section>
+
+<div id="app" class="app-shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand dark"><span class="brand-mark">✦</span> CareerLens <b>AI</b></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav-list">
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Overview</button>
+      <button class="nav-item" data-page="profile"><span>◎</span> My profile</button>
+      <button class="nav-item" data-page="resume"><span>▤</span> Resume analysis</button>
+      <button class="nav-item" data-page="matching"><span>⌕</span> Job matching</button>
+      <button class="nav-item" data-page="roadmap"><span>↗</span> Learning roadmap</button>
+      <button class="nav-item" data-page="interview"><span>◉</span> Interview practice</button>
+      <button class="nav-item" data-page="chat"><span>✧</span> Career assistant</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">✦</span><b>Small steps matter.</b><p>Your next opportunity starts with what you learn today.</p></div><button id="logout-btn" class="logout">↪ <span>Sign out</span></button></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><button id="menu-toggle" class="menu-toggle">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="page-name">Overview</b></div><div class="top-user"><div class="avatar" id="avatar">U</div><div><b id="top-name">User</b><small>Career explorer</small></div></div></header>
+    <div class="page-wrap">
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><span class="eyebrow">YOUR CAREER WORKSPACE</span><h1>Good to see you, <span id="welcome-name">there</span>.</h1><p>Make your next career move with clarity and confidence.</p></div><div class="date-pill">✦ &nbsp; Your growth journey</div></div>
+        <div class="hero-banner"><div><span class="banner-tag">CAREER CLARITY STARTS HERE</span><h2>Your future isn't a guess.<br><em>It's a plan you build.</em></h2><p>Explore your skills, understand your opportunities, and create a roadmap that moves you forward.</p><button class="btn white" data-go="profile">Complete your profile <span>→</span></button></div><div class="hero-art"><div class="art-circle"><span>✦</span></div><div class="art-card card-a">✧ &nbsp; Skills discovered</div><div class="art-card card-b">↗ &nbsp; Growth in progress</div></div></div>
+        <div class="section-heading"><div><span class="eyebrow">YOUR TOOLKIT</span><h2>Explore your career tools</h2></div></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="resume"><span class="tool-icon lavender">▤</span><b>Resume intelligence</b><p>Discover strengths and improve your resume.</p><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="matching"><span class="tool-icon mint">⌕</span><b>Job compatibility</b><p>Compare your profile with a target role.</p><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="roadmap"><span class="tool-icon peach">↗</span><b>Learning roadmap</b><p>Turn your goal into achievable weekly steps.</p><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-go="interview"><span class="tool-icon blue">◉</span><b>Interview studio</b><p>Prepare for interviews with guided practice.</p><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="section-heading activity-heading"><div><span class="eyebrow">RECENT PROGRESS</span><h2>Your recent activity</h2></div></div><div id="activity-list" class="activity-list"><div class="empty-state">Your completed activities will appear here.</div></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-heading"><span class="eyebrow">GET TO KNOW YOU</span><h1>Your profile</h1><p>A little context helps CareerLens tailor its guidance to your goals.</p></div>
+        <div class="content-card narrow"><form id="profile-form" class="form-stack">
+          <label>Full name<input id="profile-name" placeholder="Your full name"></label>
+          <label>Education<input id="profile-education" placeholder="e.g. BCA, second year"></label>
+          <label>Career interests<textarea id="profile-interests" rows="3" placeholder="e.g. Web development, data analytics, AI"></textarea></label>
+          <label>Skills you currently have<textarea id="profile-skills" rows="3" placeholder="e.g. HTML, CSS, JavaScript, Python basics"></textarea></label>
+          <label>Experience / projects<textarea id="profile-experience" rows="3" placeholder="Describe internships, coursework, or projects. If none, write 'Beginner'."></textarea></label>
+          <button class="btn primary">Save profile <span>→</span></button>
+        </form></div>
+      </section>
+
+      <section class="page" id="page-resume">
+        <div class="page-heading"><span class="eyebrow">UNDERSTAND YOUR STORY</span><h1>Resume analysis</h1><p>Get structured feedback on your strengths, skills, and opportunities to improve.</p></div>
+        <div class="content-card"><form id="resume-form" class="form-stack">
+          <div class="upload-zone"><div class="upload-symbol">⇧</div><h3>Upload your resume</h3><p>Choose a text-based PDF, DOCX, or TXT file (maximum 5 MB).</p><input id="resume-file" type="file" accept=".pdf,.docx,.txt" required><label for="resume-file" class="btn outline">Choose a file</label><span id="file-name" class="file-name">No file selected</span></div>
+          <button class="btn primary">Analyze my resume <span>→</span></button>
+        </form><div id="resume-result" class="result-box hidden"></div></div>
+      </section>
+
+      <section class="page" id="page-matching">
+        <div class="page-heading"><span class="eyebrow">SEE THE CONNECTION</span><h1>Job matching</h1><p>Compare your resume with a job description and identify what to strengthen.</p></div>
+        <div class="content-card"><form id="match-form" class="form-stack">
+          <label>Resume text<textarea id="match-resume" rows="7" placeholder="Paste your resume text here..." required></textarea></label>
+          <label>Target job description<textarea id="job-description" rows="7" placeholder="Paste the job description here..." required></textarea></label>
+          <button class="btn primary">Compare my profile <span>→</span></button>
+        </form><div id="match-result" class="result-box hidden"></div></div>
+      </section>
+
+      <section class="page" id="page-roadmap">
+        <div class="page-heading"><span class="eyebrow">MAKE PROGRESS VISIBLE</span><h1>Your learning roadmap</h1><p>Share your goal and let the AI create a practical learning plan.</p></div>
+        <div class="content-card"><form id="roadmap-form" class="form-stack"><label>What do you want to achieve?<textarea id="roadmap-goal" rows="4" placeholder="e.g. I am a beginner and want to become a frontend developer in 3 months. I know basic HTML and CSS." required></textarea></label><button class="btn primary">Build my roadmap <span>→</span></button></form><div id="roadmap-result" class="result-box hidden"></div></div>
+      </section>
+
+      <section class="page" id="page-interview">
+        <div class="page-heading"><span class="eyebrow">PRACTICE WITH PURPOSE</span><h1>Interview practice</h1><p>Prepare for the questions you may encounter in your target role.</p></div>
+        <div class="content-card"><form id="interview-form" class="form-stack"><label>Target role or interview context<textarea id="interview-role" rows="4" placeholder="e.g. Entry-level Python developer interview for a fresher." required></textarea></label><button class="btn primary">Generate practice set <span>→</span></button></form><div id="interview-result" class="result-box hidden"></div></div>
+      </section>
+
+      <section class="page" id="page-chat">
+        <div class="page-heading"><span class="eyebrow">ASK. EXPLORE. GROW.</span><h1>Career assistant</h1><p>Ask career questions and get guidance based on your profile.</p></div>
+        <div class="chat-card"><div class="chat-intro"><div class="assistant-avatar">✦</div><div><b>CareerLens Assistant</b><small>Powered by IBM Granite when configured</small></div><span class="online-dot"></span></div><div id="chat-messages" class="chat-messages"><div class="message assistant">Hi! I'm your CareerLens assistant. Tell me about a career goal, skill, course, or job role you're exploring.</div></div><form id="chat-form" class="chat-input"><input id="chat-message" placeholder="Ask anything about your career..." required><button class="btn primary">Send ↑</button></form></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="./app.js"></script>
+</body></html>
