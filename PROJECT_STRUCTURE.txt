@@ -1,0 +1,11 @@
+CareerLens_AI/
+├── backend/
+│   ├── main.py
+│   └── .env.example
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── requirements.txt
+├── README.md
+└── .gitignore
